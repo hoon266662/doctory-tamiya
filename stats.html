@@ -1,0 +1,15 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>أرقام دكتوري بطامية</title>
+<style>body{font-family:system-ui,sans-serif;background:#F4F6FB;margin:0;padding:16px;color:#11266E}h1{font-size:20px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:10px 0}td,th{padding:10px;border-bottom:1px solid #e5e9f4;text-align:right;font-size:14px}th{background:#11266E;color:#fff}.n{font-weight:700;font-size:16px}small{color:#5b6786;display:block;margin:8px 0;line-height:1.7}</style></head><body>
+<h1>أرقام دكتوري بطامية</h1>
+<table id="t1"><tr><th>الرقم</th><th>العدد</th></tr></table>
+<h1>آخر 7 أيام</h1><table id="t2"></table>
+<small>كل الأرقام مجهولة، من غير أسماء ولا أرقام موبايل. زيارات الويب وفتحات التطبيق بتتعد مرة واحدة لكل جهاز في اليوم. «ضغطات التحميل» هي عدد ضغطات زرار التحميل، مش تنزيلات اكتملت. مش بتتعد: التحميل من لينكات قديمة أو ملف اتبعت واتساب، ولا نسخ التطبيق الأقدم من 1.6.3 (غير «تثبيتات» اللي بتتعد من 1.4 فما فوق)، ولا اللي فتح من غير نت. «موبايلات النسخة 1.6.3» بتعد كل موبايل مرة واحدة أول ما يفتح النسخة دي.</small>
+<script>
+const B='https://abacus.jasoncameron.dev/get/tamiya-doctors/';
+async function g(k){try{const r=await fetch(B+k);if(!r.ok)return 0;return (await r.json()).value||0}catch(e){return null}}
+const rows=[['تثبيتات التطبيق (نسخة 1.4 فما فوق، أول فتح)','installs'],['موبايلات النسخة 1.6.3','app-v11-phones'],['فتحات التطبيق (إجمالي، 1.6.3 فما فوق)','app-open-total'],['زيارات الويب من المتصفح (إجمالي)','web-visit-total'],['فتحات الويب المثبّت كتطبيق (إجمالي)','pwa-open-total'],['ضغطات زرار تحميل التطبيق (إجمالي)','apk-click-total']];
+(async()=>{const t=document.getElementById('t1');for(const [l,k] of rows){const v=await g(k);t.insertAdjacentHTML('beforeend','<tr><td>'+l+'</td><td class="n">'+(v===null?'تعذّر القراءة':v)+'</td></tr>')}
+const days=[];for(let i=0;i<7;i++){const d=new Date(Date.now()-i*864e5);days.push(''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0'))}
+const t2=document.getElementById('t2');t2.innerHTML='<tr><th>اليوم</th><th>تطبيق</th><th>ويب</th><th>ويب مثبّت</th><th>تحميل</th></tr>';
+for(const d of days){const [a,b,c,e]=await Promise.all([g('app-open-'+d),g('web-visit-'+d),g('pwa-open-'+d),g('apk-click-'+d)]);t2.insertAdjacentHTML('beforeend','<tr><td>'+d.slice(6)+'/'+d.slice(4,6)+'</td><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td><td>'+e+'</td></tr>')}})();
+</script></body></html>

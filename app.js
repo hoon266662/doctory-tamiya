@@ -52,3 +52,9 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#iosnote')
 function showUpd(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.className='updbar';b.textContent='فيه تحديث جديد للتطبيق، اضغط هنا للتحديث';b.onclick=()=>location.reload();document.body.insertBefore(b,document.body.firstChild)}
 if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)showUpd();had=true})}
 window.__showUpd=showUpd;
+
+/* anonymous counters: no ids, no names. Once per device per day for visits, every tap for the download button. */
+function hit(k){try{fetch('https://abacus.jasoncameron.dev/hit/tamiya-doctors/'+k,{keepalive:true}).catch(()=>{})}catch(e){}}
+function dayStr(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
+(function(){try{const ds=dayStr(),pwa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,k=pwa?'pwa-open':'web-visit',mk='cnt_'+k;if(localStorage.getItem(mk)!==ds){localStorage.setItem(mk,ds);hit(k+'-total');hit(k+'-'+ds)}}catch(e){}})();
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl');if(a){hit('apk-click-total');hit('apk-click-'+dayStr())}});
