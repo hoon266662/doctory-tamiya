@@ -49,4 +49,6 @@ fetch('data.json').then(r=>r.json()).then(j=>{
 let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#ins').style.display='inline-block'});
 $('#ins').onclick=()=>{if(dp){dp.prompt();dp=null;$('#ins').style.display='none'}};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#iosnote').style.display='block';
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function showUpd(){if(document.getElementById('updbar'))return;const b=document.createElement('button');b.id='updbar';b.className='updbar';b.textContent='فيه تحديث جديد للتطبيق، اضغط هنا للتحديث';b.onclick=()=>location.reload();document.body.insertBefore(b,document.body.firstChild)}
+if('serviceWorker' in navigator){let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)showUpd();had=true})}
+window.__showUpd=showUpd;
