@@ -29,7 +29,7 @@ function render(){
  <div class="info"><h3>${esc(d.n)}</h3><div class="spec">${esc(d.s||'')}</div><div class="meta">${d.p?esc(d.p)+'<br>':''}${d.h?'🕒 '+esc(d.h)+'<br>':''}${d.x?esc(d.x)+'<br>':''}<span>المركز: ${esc(d.c)}</span>${d.t?' · '+esc(d.t):''}</div>
  <span class="badge b-${d.k}">${LBL[d.k]}${d.k==='unverified'&&!d.t?' (مفيش رقم)':''}</span>${d.k==='source'&&d.src?`<div class="srcline">المصدر: ${d.u?`<a href="${esc(d.u)}" target="_blank" rel="noopener" style="color:inherit">${esc(d.src)}</a>`:esc(d.src)}</div>`:''}</div>
  <button class="heart ${favs.has(id(d))?'on':''}" data-f="${i}" aria-label="مفضلة">${favs.has(id(d))?'♥':'♡'}</button></div>
- <div class="acts"><a class="call ${d.t?'':'off'}" href="${d.t?'tel:'+d.t:'#'}">اتصال</a><a class="wa ${w?'':'off'}" href="${w||'#'}" target="_blank" rel="noopener">واتساب</a>
+ <div class="acts"><a class="call ${d.t?'':'off'}" href="${d.t?'tel:'+d.t:'#'}">اتصال</a>${d.t2?`<a class="call" href="tel:${esc(d.t2)}">اتصال بالرقم التاني</a>`:''}<a class="wa ${w?'':'off'}" href="${w||'#'}" target="_blank" rel="noopener">واتساب</a>
  <a href="${mapUrl(d)}" target="_blank" rel="noopener">الخريطة</a><button data-sh="${i}">مشاركة</button></div>
  <a class="fix" href="${fixUrl(d)}" target="_blank" rel="noopener">اقترح تصحيح لبيانات الدكتور</a></div>`}).join(''):'<div class="empty">مفيش نتائج. جرّب اسم تاني أو اختار «كل المراكز».</div>';
 }
