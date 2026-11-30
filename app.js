@@ -58,3 +58,5 @@ function hit(k){try{fetch('https://abacus.jasoncameron.dev/hit/tamiya-doctors/'+
 function dayStr(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')}
 (function(){try{const ds=dayStr(),pwa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,k=pwa?'pwa-open':'web-visit',mk='cnt_'+k;if(localStorage.getItem(mk)!==ds){localStorage.setItem(mk,ds);hit(k+'-total');hit(k+'-'+ds)}}catch(e){}})();
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl');if(a){hit('apk-click-total');hit('apk-click-'+dayStr())}});
+
+(function(){const n=document.getElementById('newdocs');if(!n)return;try{if(localStorage.getItem('nd1'))n.remove()}catch(e){}const b=document.getElementById('nx');if(b)b.onclick=()=>{n.remove();try{localStorage.setItem('nd1','1')}catch(e){}}})();

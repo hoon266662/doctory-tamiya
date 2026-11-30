@@ -46,3 +46,5 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:10px}
 
 a.pill{text-decoration:none;display:inline-block}
 .top .pill{padding:7px 9px;font-size:11px;white-space:nowrap}
+
+.newdocs{display:flex;align-items:center;gap:8px;background:#EAF0FF;border:1px solid #C7D0E8;border-radius:14px;padding:9px 12px;margin:0 0 10px;font-size:12.5px;line-height:1.7;color:#11266E;font-weight:700}.newdocs div{flex:1}.newdocs button{border:0;background:none;font-size:20px;line-height:1;color:#11266E;padding:2px 6px;cursor:pointer}
