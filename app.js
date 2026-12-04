@@ -40,7 +40,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  else if(t.id==='favb'){favOnly=!favOnly;buildChips();render()}
  else if(t.dataset.f){const d=D[+t.dataset.f],k=id(d);favs.has(k)?favs.delete(k):favs.add(k);localStorage.setItem('favs',JSON.stringify([...favs]));buildChips();render()}
  else if(t.dataset.sh){share(D[+t.dataset.sh])}
- else if(t.id==='sug'){window.open('https://wa.me/'+ADMIN+'?text='+encodeURIComponent('عايز أقترح دكتور لدليل دكتوري بطامية\nالاسم:\nالتخصص:\nالعنوان:\nالمواعيد:\nالتليفون:'))}
+ else if(t.id==='sug'){openSug()}
  else if(t.id==='adm'){e.preventDefault();window.open('https://wa.me/'+ADMIN)}
 });
 $('#q').addEventListener('input',e=>{query=e.target.value;render()});
@@ -60,3 +60,18 @@ function dayStr(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#dl');if(a){hit('apk-click-total');hit('apk-click-'+dayStr())}});
 
 (function(){const n=document.getElementById('newdocs');if(!n)return;fetch('config.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(c=>{const t=(c.banner||'').trim();if(!t)return;let k='nd_'+t.length+'_'+t.charCodeAt(5)+t.charCodeAt(t.length-3);try{if(localStorage.getItem(k))return}catch(e){}document.getElementById('nd-t').textContent=t;n.style.display='flex';document.getElementById('nx').onclick=()=>{n.style.display='none';try{localStorage.setItem(k,'1')}catch(e){}}}).catch(()=>{})})();
+
+/* suggest-a-doctor form: nothing is stored, the message opens in WhatsApp for the user to send */
+function openSug(){const m=document.getElementById('sugm');document.getElementById('sugf').style.display='block';document.getElementById('sugok').style.display='none';document.getElementById('sugerr').textContent='';m.style.display='flex';setTimeout(()=>{const f=document.getElementById('sg-n');if(f)f.focus()},50)}
+function closeSug(){document.getElementById('sugm').style.display='none'}
+(function(){const m=document.getElementById('sugm');if(!m)return;
+document.getElementById('sgx').onclick=closeSug;document.getElementById('sgok').onclick=()=>{closeSug();document.getElementById('sugf').reset()};
+m.addEventListener('click',e=>{if(e.target===m)closeSug()});
+document.getElementById('sugf').addEventListener('submit',e=>{e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();const n=v('sg-n'),s=v('sg-s'),ad=v('sg-a'),p=v('sg-p');
+const err=document.getElementById('sugerr');
+if(!n||!s){err.textContent='اكتب اسم الدكتور والتخصص الأول';return}
+err.textContent='';
+const txt='اقتراح دكتور لدليل دكتوري بطامية\nاسم الدكتور: '+n+'\nالتخصص: '+s+'\nالعنوان: '+ad+'\nرقم العيادة: '+p;
+window.open('https://wa.me/'+ADMIN+'?text='+encodeURIComponent(txt),'_blank');
+document.getElementById('sugf').style.display='none';document.getElementById('sugok').style.display='block'})})();
