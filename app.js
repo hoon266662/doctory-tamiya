@@ -5,8 +5,9 @@ let D=[],city='الكل',spec='الكل',query='',favOnly=false;
 let favs=new Set(JSON.parse(localStorage.getItem('favs')||'[]'));
 const norm=s=>(s||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s+/g,' ').trim();
 function lev(a,b){const m=a.length,n=b.length;if(Math.abs(m-n)>1)return 2;const p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){let prev=p[0];p[0]=i;for(let j=1;j<=n;j++){const t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return p[n]}
+const TITLES=new Set(['د','دكتور','دكتوره','دكتره','دكتر','دكاتره','الدكتور','الدكتوره']);
 function match(d,q){if(!q)return true;const hay=norm([d.n,d.s,d.p,d.c,d.x].join(' '));const words=hay.split(' ');
- return q.split(' ').every(t=>hay.includes(t)||(t.length>=4&&words.some(w=>w.length>=3&&lev(w.slice(0,t.length+1),t)<=1)))}
+ return q.split(' ').filter(t=>t&&!TITLES.has(t)).every(t=>hay.includes(t)||(t.length>=4&&words.some(w=>w.length>=3&&lev(w.slice(0,t.length+1),t)<=1)))}
 const id=d=>d.n+'|'+d.c;
 function wa(d){let t=d.t.replace(/\D/g,'');return /^01\d{9}$/.test(t)?'https://wa.me/2'+t:null}
 function share(d){const txt=d.n+'\n'+d.s+'\n'+(d.p?d.p+'\n':'')+(d.t?'📞 '+d.t+'\n':'')+'من دليل «دكتوري بطامية»\n'+location.origin+location.pathname;
@@ -45,7 +46,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
 });
 $('#q').addEventListener('input',e=>{query=e.target.value;render()});
 fetch('data.json').then(r=>r.json()).then(j=>{
- const order={طامية:0};D=j.sort((a,b)=>(order[a.c]??1)-(order[b.c]??1));const P=new URLSearchParams(location.search);city=P.get('city')||'طامية';query=P.get('q')||'';$('#q').value=query;buildChips();render()});
+ const order={طامية:0};D=j.filter(x=>x.z!=='1'&&x.z!==1&&x.z!==true).sort((a,b)=>(order[a.c]??1)-(order[b.c]??1));const P=new URLSearchParams(location.search);city=P.get('city')||'طامية';query=P.get('q')||'';$('#q').value=query;buildChips();render()});
 let dp;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;$('#ins').style.display='inline-block'});
 $('#ins').onclick=()=>{if(dp){dp.prompt();dp=null;$('#ins').style.display='none'}};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('#iosnote').style.display='block';
